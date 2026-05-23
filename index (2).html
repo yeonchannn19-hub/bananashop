@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>🍌 Banana — Your Style Transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pink:#e8789a;--pink-light:#f5b8cc;--pink-pale:#fde8f0;--pink-deep:#c96b8a;
+  --cream:#fff8f9;--dark:#3a1520;--mid:#9c6070;--border:#f2c8d4;
+  --gold:#d4a853;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);}
+
+/* ── NAV ── */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(255,248,249,0.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+.logo{font-family:'Playfair Display',serif;font-size:21px;color:var(--pink-deep);letter-spacing:2px;font-style:italic;cursor:pointer;}
+.logo span{color:var(--pink-light);}
+.nav-links{display:flex;gap:20px;font-size:13px;color:var(--mid);}
+.nav-links a{text-decoration:none;color:inherit;cursor:pointer;transition:color .2s;}
+.nav-links a:hover{color:var(--pink-deep);}
+.btn-nav{background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;border:none;padding:9px 18px;border-radius:20px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:opacity .2s;}
+.btn-nav:hover{opacity:.85;}
+
+/* ── HERO ── */
+.hero{padding:52px 24px 28px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(ellipse,rgba(240,163,188,.18),transparent 70%);pointer-events:none;}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pink-pale);color:var(--pink-deep);font-size:11px;padding:6px 16px;border-radius:20px;margin-bottom:18px;letter-spacing:.8px;border:1px solid var(--border);}
+.hero h1{font-family:'Playfair Display',serif;font-size:38px;color:var(--dark);line-height:1.18;margin-bottom:14px;font-weight:600;}
+.hero h1 em{color:var(--pink);font-style:italic;}
+.hero p{font-size:13.5px;color:var(--mid);max-width:320px;margin:0 auto 26px;line-height:1.75;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;border:none;padding:14px 28px;border-radius:26px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(232,120,154,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,120,154,.45);}
+.btn-secondary{background:#fff;color:var(--pink-deep);border:1.5px solid var(--border);padding:13px 22px;border-radius:26px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:border-color .2s;}
+.btn-secondary:hover{border-color:var(--pink);}
+.floating-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px;}
+.tag{background:#fff;border:1px solid var(--border);color:var(--mid);font-size:11px;padding:5px 13px;border-radius:16px;cursor:pointer;transition:all .2s;}
+.tag:hover{background:var(--pink-pale);border-color:var(--pink-light);color:var(--pink-deep);}
+
+/* ── OUTFIT GRID ── */
+.outfit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 18px 28px;}
+.outfit-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border);position:relative;cursor:pointer;transition:transform .25s,box-shadow .25s;}
+.outfit-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(201,107,138,.18);}
+.outfit-img-wrap{position:relative;width:100%;aspect-ratio:3/4;}
+.outfit-img{width:100%;height:100%;object-fit:cover;display:block;}
+.outfit-img-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(160deg,var(--pink-pale),#fcd5e8);}
+.outfit-label{font-size:10px;color:var(--pink-deep);padding:8px 10px 10px;font-weight:500;}
+.badge{position:absolute;top:8px;right:8px;color:#fff;font-size:9px;padding:3px 9px;border-radius:10px;font-weight:600;z-index:2;}
+.badge-hot{background:var(--pink);}
+.badge-new{background:#7cc47c;}
+
+/* ── IMAGE UPLOAD OVERLAY ── */
+.img-upload-overlay{position:absolute;inset:0;background:rgba(201,107,138,0);display:flex;align-items:center;justify-content:center;opacity:0;transition:all .25s;cursor:pointer;z-index:3;}
+.outfit-img-wrap:hover .img-upload-overlay,
+.concept-img-wrap:hover .img-upload-overlay,
+.modal-img-wrap:hover .img-upload-overlay{opacity:1;background:rgba(201,107,138,0.45);}
+.img-upload-btn{background:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:transform .15s;}
+.img-upload-btn:hover{transform:scale(1.12);}
+.edit-mode-banner{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;padding:10px 22px;border-radius:22px;font-size:12.5px;z-index:300;box-shadow:0 4px 18px rgba(201,107,138,.4);font-weight:500;}
+.edit-mode-banner.show{display:flex;align-items:center;gap:8px;}
+.edit-toggle{position:fixed;bottom:16px;right:16px;background:var(--dark);color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;z-index:300;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:transform .2s;}
+.edit-toggle:hover{transform:scale(1.1);}
+.edit-toggle.active{background:linear-gradient(135deg,var(--pink-light),var(--pink));}
+
+/* ── SECTION HEADERS ── */
+.section-label{font-size:10.5px;color:var(--pink);letter-spacing:2px;text-align:center;margin:8px 0 5px;text-transform:uppercase;font-weight:600;}
+.section-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--dark);text-align:center;margin-bottom:7px;font-weight:600;}
+.section-sub{font-size:12.5px;color:var(--mid);text-align:center;margin-bottom:22px;padding:0 28px;line-height:1.7;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:4px 20px 30px;}
+
+/* ── SERVICES ── */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 28px;}
+.svc-card{background:#fff;border-radius:16px;padding:18px 14px;border:1px solid var(--border);text-align:center;cursor:pointer;transition:all .22s;}
+.svc-card:hover{border-color:var(--pink-light);background:var(--pink-pale);transform:translateY(-2px);}
+.svc-icon{font-size:26px;margin-bottom:9px;}
+.svc-name{font-size:12.5px;font-weight:600;color:var(--dark);margin-bottom:4px;}
+.svc-price{font-size:11px;color:var(--pink-deep);}
+
+/* ── API KEY PANEL ── */
+.api-panel{margin:0 18px 20px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;display:none;}
+.api-panel.show{display:block;}
+.api-panel-title{font-size:12px;font-weight:600;color:var(--dark);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.api-tabs{display:flex;gap:6px;margin-bottom:12px;}
+.api-tab{flex:1;padding:7px;border:1.5px solid var(--border);border-radius:10px;font-size:11px;cursor:pointer;text-align:center;color:var(--mid);transition:all .2s;background:#fff;}
+.api-tab.active{border-color:var(--pink);background:var(--pink-pale);color:var(--pink-deep);font-weight:600;}
+.api-input-row{display:flex;gap:8px;align-items:center;}
+.api-key-input{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:9px 13px;font-size:12px;outline:none;font-family:'DM Sans',sans-serif;color:var(--dark);}
+.api-key-input:focus{border-color:var(--pink-light);}
+.btn-save-api{background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;border:none;padding:9px 16px;border-radius:10px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;white-space:nowrap;}
+.api-status{font-size:10.5px;margin-top:8px;padding:6px 10px;border-radius:8px;display:none;}
+.api-status.ok{background:#eafaf0;color:#2d7a4f;display:block;}
+.api-status.err{background:#ffeef0;color:#c0392b;display:block;}
+.api-status.warn{background:#fff8e0;color:#9a6d00;display:block;}
+
+/* ── CHAT ── */
+.chat-wrap{margin:0 18px 28px;}
+.chat-bubble{background:#fff;border-radius:18px;border:1px solid var(--border);overflow:hidden;box-shadow:0 4px 20px rgba(201,107,138,.08);}
+.chat-header{background:linear-gradient(135deg,var(--pink-light),var(--pink));padding:14px 18px;display:flex;align-items:center;gap:11px;}
+.chat-header-right{margin-left:auto;}
+.btn-api-settings{background:rgba(255,255,255,.25);border:none;color:#fff;font-size:11px;padding:5px 11px;border-radius:14px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-api-settings:hover{background:rgba(255,255,255,.4);}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.chat-name{color:#fff;font-size:13.5px;font-weight:600;}
+.chat-status{color:rgba(255,255,255,.82);font-size:10px;}
+.chat-messages{padding:16px 16px 8px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.msg{background:var(--pink-pale);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:12.5px;color:var(--dark);max-width:88%;line-height:1.65;animation:fadeUp .25s ease;}
+.msg-user{background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;border-radius:14px 14px 4px 14px;margin-left:auto;}
+.msg-system{background:#fff3cd;color:#856404;border-radius:10px;font-size:11.5px;text-align:center;margin:0 auto;}
+.msg-typing{display:flex;align-items:center;gap:5px;padding:12px 14px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:bounce .9s infinite;}
+.dot:nth-child(2){animation-delay:.15s;}
+.dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.chat-input-row{display:flex;gap:8px;padding:10px 16px 14px;}
+.chat-input-row input{flex:1;border:1.5px solid var(--border);border-radius:22px;padding:9px 16px;font-size:12.5px;outline:none;font-family:'DM Sans',sans-serif;color:var(--dark);background:#fff;transition:border-color .2s;}
+.chat-input-row input:focus{border-color:var(--pink-light);}
+.chat-send{background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px;flex-shrink:0;transition:transform .15s;}
+.chat-send:hover{transform:scale(1.08);}
+.chat-send:disabled{opacity:.6;cursor:not-allowed;}
+
+/* ── CONCEPT SCROLL ── */
+.concept-scroll{display:flex;gap:11px;overflow-x:auto;padding:0 18px 22px;scrollbar-width:none;}
+.concept-scroll::-webkit-scrollbar{display:none;}
+.concept-card{min-width:140px;border-radius:18px;overflow:hidden;flex-shrink:0;border:1px solid var(--border);background:#fff;cursor:pointer;transition:transform .22s,box-shadow .22s;}
+.concept-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(201,107,138,.18);}
+.concept-img-wrap{height:108px;overflow:hidden;position:relative;}
+.concept-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.concept-card:hover .concept-img-wrap img{transform:scale(1.07);}
+.concept-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(160deg,var(--pink-pale),#fcd5e8);}
+.concept-name{font-size:11.5px;font-weight:600;color:var(--dark);padding:9px 11px 3px;}
+.concept-sub{font-size:10px;color:var(--mid);padding:0 11px 10px;}
+
+/* ── PACKAGES ── */
+.pkg-card{background:#fff;border-radius:16px;border:1px solid var(--border);padding:20px;margin:0 18px 13px;position:relative;transition:box-shadow .2s;}
+.pkg-card:hover{box-shadow:0 6px 24px rgba(201,107,138,.12);}
+.pkg-pop{position:absolute;top:-11px;right:16px;background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;font-size:10px;padding:4px 14px;border-radius:12px;font-weight:600;}
+.pkg-name{font-size:16px;font-weight:600;color:var(--dark);font-family:'Playfair Display',serif;margin-bottom:6px;}
+.pkg-price{font-size:22px;font-weight:600;color:var(--pink-deep);margin-bottom:13px;}
+.pkg-price span{font-size:11px;color:var(--mid);font-family:'DM Sans',sans-serif;font-weight:400;}
+.pkg-items{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px;}
+.pkg-item{background:var(--pink-pale);color:var(--pink-deep);font-size:10.5px;padding:4px 11px;border-radius:12px;}
+.btn-book{width:100%;background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;border:none;padding:13px;border-radius:22px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:opacity .2s,transform .2s;}
+.btn-book:hover{opacity:.9;transform:translateY(-1px);}
+.btn-book-outline{background:#fff;color:var(--pink-deep);border:1.5px solid var(--pink-light);}
+.btn-book-outline:hover{background:var(--pink-pale);}
+
+/* ── REVIEWS ── */
+.testimonials{padding:0 18px 28px;}
+.testi-card{background:#fff;border-radius:16px;border:1px solid var(--border);padding:17px;margin-bottom:11px;}
+.stars{color:var(--pink);font-size:13px;margin-bottom:7px;letter-spacing:2px;}
+.testi-text{font-size:12.5px;color:var(--dark);line-height:1.72;margin-bottom:11px;}
+.testi-user{display:flex;align-items:center;gap:9px;}
+.testi-avatar-emoji{width:32px;height:32px;border-radius:50%;background:var(--pink-pale);display:flex;align-items:center;justify-content:center;font-size:15px;}
+.testi-name{font-size:11.5px;font-weight:600;color:var(--dark);}
+.testi-loc{font-size:10px;color:var(--mid);}
+
+/* ── FOOTER ── */
+.footer{background:var(--dark);padding:30px 24px;text-align:center;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--pink-light);letter-spacing:2px;font-style:italic;margin-bottom:10px;}
+.footer-text{font-size:11.5px;color:#7a5060;line-height:1.75;}
+.footer-links{display:flex;gap:18px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+.footer-links a{font-size:11.5px;color:#7a5060;text-decoration:none;cursor:pointer;transition:color .2s;}
+.footer-links a:hover{color:var(--pink-light);}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(30,8,15,.6);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:#fff;border-radius:26px 26px 0 0;width:100%;max-width:480px;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(40px);transition:transform .35s cubic-bezier(.25,.8,.25,1);}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:'Playfair Display',serif;font-size:19px;color:var(--dark);font-weight:600;}
+.modal-close{width:30px;height:30px;border-radius:50%;background:var(--pink-pale);border:none;cursor:pointer;font-size:16px;color:var(--mid);display:flex;align-items:center;justify-content:center;}
+.modal-body{padding:16px 18px;overflow-y:auto;flex:1;}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.modal-img-wrap{position:relative;width:100%;aspect-ratio:3/4;}
+.modal-item-img{width:100%;height:100%;border-radius:14px;object-fit:cover;border:1px solid var(--border);display:block;}
+.modal-item-label{font-size:10.5px;color:var(--mid);margin-top:5px;text-align:center;}
+.modal-desc{font-size:12.5px;color:var(--mid);line-height:1.7;margin-bottom:14px;}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.modal-tag{background:var(--pink-pale);color:var(--pink-deep);font-size:10.5px;padding:4px 12px;border-radius:12px;}
+.modal-cta{width:100%;padding:13px;background:linear-gradient(135deg,var(--pink-light),var(--pink));color:#fff;border:none;border-radius:22px;font-size:13.5px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;}
+.loading-img{width:100%;aspect-ratio:3/4;border-radius:14px;background:linear-gradient(135deg,var(--pink-pale),#fcd5e8);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border);}
+
+/* ── UPLOAD INPUT HIDDEN ── */
+#fileInput{display:none;}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-10px);background:var(--dark);color:#fff;padding:9px 20px;border-radius:20px;font-size:12px;z-index:500;opacity:0;transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="pg">
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="logo" onclick="scrollTo(0,0)">🍌 bana<span>na</span></div>
+    <div class="nav-links">
+      <a onclick="document.getElementById('outfits').scrollIntoView({behavior:'smooth'})">Outfits</a>
+      <a onclick="document.getElementById('concepts').scrollIntoView({behavior:'smooth'})">Concepts</a>
+      <a onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">Book</a>
+    </div>
+    <button class="btn-nav" onclick="document.getElementById('chat-section').scrollIntoView({behavior:'smooth'})">AI Stylist ✨</button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="pill">🌸 #1 Fashion Rental Vietnam</div>
+    <h1>Your dream<br><em>transformation</em><br>awaits 🎀</h1>
+    <p>Thuê outfit, đặt makeup, chụp ảnh — tất cả trong một nền tảng duy nhất. Để mỗi ngày là một bộ ảnh xịn.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('chat-section').scrollIntoView({behavior:'smooth'})">Chat với AI Stylist 🪄</button>
+      <button class="btn-secondary" onclick="document.getElementById('concepts').scrollIntoView({behavior:'smooth'})">Xem Lookbook</button>
+    </div>
+    <div class="floating-tags">
+      <span class="tag" onclick="openConcept('coquette')">🎀 Coquette</span>
+      <span class="tag" onclick="openConcept('korean')">🌸 Soft Korean</span>
+      <span class="tag" onclick="openConcept('cafe')">☕ Café date</span>
+      <span class="tag" onclick="openConcept('ballet')">🦋 Balletcore</span>
+      <span class="tag" onclick="openConcept('vintage')">🌼 Vintage</span>
+    </div>
+  </div>
+
+  <!-- OUTFIT GRID -->
+  <div id="outfits" class="outfit-grid">
+    <div class="outfit-card">
+      <div class="outfit-img-wrap" onclick="handleCardClick(event,'outfit-coquette','coquette')">
+        <img class="outfit-img" id="outfit-coquette" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80&fit=crop" alt="Coquette" onerror="imgFallback(this,'🎀')"/>
+        <div class="img-upload-overlay edit-only" title="Đổi ảnh"><div class="img-upload-btn">📷</div></div>
+      </div>
+      <div class="badge badge-hot">HOT</div>
+      <div class="outfit-label">Pink Bow Era</div>
+    </div>
+    <div class="outfit-card">
+      <div class="outfit-img-wrap" onclick="handleCardClick(event,'outfit-cafe','cafe')">
+        <img class="outfit-img" id="outfit-cafe" src="https://images.unsplash.com/photo-1529139574466-a303027614b2?w=400&q=80&fit=crop" alt="Café" onerror="imgFallback(this,'🌼')"/>
+        <div class="img-upload-overlay edit-only" title="Đổi ảnh"><div class="img-upload-btn">📷</div></div>
+      </div>
+      <div class="outfit-label">Café Dreamer</div>
+    </div>
+    <div class="outfit-card">
+      <div class="outfit-img-wrap" onclick="handleCardClick(event,'outfit-ballet','ballet')">
+        <img class="outfit-img" id="outfit-ballet" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80&fit=crop" alt="Ballet" onerror="imgFallback(this,'🦢')"/>
+        <div class="img-upload-overlay edit-only" title="Đổi ảnh"><div class="img-upload-btn">📷</div></div>
+      </div>
+      <div class="badge badge-new">NEW</div>
+      <div class="outfit-label">Swan Lake</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <div class="section-label">Services</div>
+  <div class="section-title">Mọi thứ bạn cần 💕</div>
+  <div class="section-sub">Từ outfit đến photographer — Banana lo hết cho bạn</div>
+  <div class="services">
+    <div class="svc-card" onclick="openService('outfit')"><div class="svc-icon">👗</div><div class="svc-name">Thuê Outfit</div><div class="svc-price">từ 150k/ngày</div></div>
+    <div class="svc-card" onclick="openService('makeup')"><div class="svc-icon">💄</div><div class="svc-name">Makeup Booking</div><div class="svc-price">từ 200k/buổi</div></div>
+    <div class="svc-card" onclick="openService('wig')"><div class="svc-icon">💇</div><div class="svc-name">Thuê Wig</div><div class="svc-price">từ 80k/ngày</div></div>
+    <div class="svc-card" onclick="openService('photo')"><div class="svc-icon">📸</div><div class="svc-name">Photoshoot</div><div class="svc-price">từ 500k/buổi</div></div>
+    <div class="svc-card" onclick="document.getElementById('chat-section').scrollIntoView({behavior:'smooth'})"><div class="svc-icon">🪄</div><div class="svc-name">AI Stylist</div><div class="svc-price">Miễn phí</div></div>
+    <div class="svc-card" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})"><div class="svc-icon">📦</div><div class="svc-name">Bundle Package</div><div class="svc-price">Tiết kiệm 30%</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- AI CHAT -->
+  <div id="chat-section">
+    <div class="section-label">AI Stylist</div>
+    <div class="section-title">Bạn thân thời trang của bạn 🤍</div>
+    <div class="section-sub">Chat với Bana để nhận gợi ý outfit, makeup & concept phù hợp nhất</div>
+
+    <!-- API KEY PANEL -->
+    <div class="api-panel" id="apiPanel">
+      <div class="api-panel-title">🔑 Cài đặt AI — chọn provider</div>
+      <div class="api-tabs">
+        <div class="api-tab active" id="tab-anthropic" onclick="switchTab('anthropic')">Anthropic</div>
+        <div class="api-tab" id="tab-gemini" onclick="switchTab('gemini')">Gemini</div>
+        <div class="api-tab" id="tab-openai" onclick="switchTab('openai')">OpenAI</div>
+      </div>
+      <div class="api-input-row">
+        <input class="api-key-input" id="apiKeyInput" type="password" placeholder="Nhập API key của bạn..." autocomplete="off"/>
+        <button class="btn-save-api" onclick="saveApiKey()">Lưu</button>
+      </div>
+      <div class="api-status" id="apiStatus"></div>
+      <div style="font-size:10px;color:var(--mid);margin-top:8px;">🔒 Key được lưu trong trình duyệt của bạn, không gửi đi đâu khác. Chỉ dùng để gọi API trực tiếp.</div>
+    </div>
+
+    <div class="chat-wrap">
+      <div class="chat-bubble">
+        <div class="chat-header">
+          <div class="avatar">🌸</div>
+          <div><div class="chat-name">Bana — AI Stylist</div><div class="chat-status" id="chatStatusDot">● Online ngay bây giờ</div></div>
+          <div class="chat-header-right">
+            <button class="btn-api-settings" onclick="toggleApiPanel()">⚙️ API Key</button>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg">Chào bạn xinh đẹp! 🌸 Mình là Bana — AI Stylist của Banana. Hôm nay bạn muốn tạo look gì? Café date, photoshoot ngoài trời, hay date night? Mình sẽ tư vấn outfit, makeup và concept phù hợp nhất cho bạn nhé 💕</div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatInput" placeholder="Nhắn với Bana..." onkeydown="if(event.key==='Enter')sendChat()"/>
+          <button class="chat-send" id="chatSendBtn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONCEPTS -->
+  <div id="concepts">
+    <div class="section-label">Concepts</div>
+    <div class="section-title">Chọn vibe của bạn 🌈</div>
+    <div class="section-sub">Swipe để khám phá các concept được yêu thích nhất</div>
+    <div class="concept-scroll">
+      <div class="concept-card">
+        <div class="concept-img-wrap" onclick="handleConceptCardClick(event,'concept-coquette','coquette')">
+          <img id="concept-coquette" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=300&q=80&fit=crop" alt="Coquette" onerror="imgFallback(this,'🎀')"/>
+          <div class="img-upload-overlay edit-only"><div class="img-upload-btn">📷</div></div>
+        </div>
+        <div class="concept-name">Coquette</div><div class="concept-sub">Ribbon, lace & pink</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-img-wrap" onclick="handleConceptCardClick(event,'concept-cafe','cafe')">
+          <img id="concept-cafe" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300&q=80&fit=crop" alt="Café" onerror="imgFallback(this,'☕')"/>
+          <div class="img-upload-overlay edit-only"><div class="img-upload-btn">📷</div></div>
+        </div>
+        <div class="concept-name">Café Date</div><div class="concept-sub">Cozy & aesthetic</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-img-wrap" onclick="handleConceptCardClick(event,'concept-ballet','ballet')">
+          <img id="concept-ballet" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&q=80&fit=crop" alt="Ballet" onerror="imgFallback(this,'🦋')"/>
+          <div class="img-upload-overlay edit-only"><div class="img-upload-btn">📷</div></div>
+        </div>
+        <div class="concept-name">Balletcore</div><div class="concept-sub">Tulle & grace</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-img-wrap" onclick="handleConceptCardClick(event,'concept-korean','korean')">
+          <img id="concept-korean" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=300&q=80&fit=crop" alt="Korean" onerror="imgFallback(this,'🌿')"/>
+          <div class="img-upload-overlay edit-only"><div class="img-upload-btn">📷</div></div>
+        </div>
+        <div class="concept-name">Soft Korean</div><div class="concept-sub">Clean & minimal</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-img-wrap" onclick="handleConceptCardClick(event,'concept-oldmoney','oldmoney')">
+          <img id="concept-oldmoney" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=300&q=80&fit=crop" alt="Old Money" onerror="imgFallback(this,'🌅')"/>
+          <div class="img-upload-overlay edit-only"><div class="img-upload-btn">📷</div></div>
+        </div>
+        <div class="concept-name">Old Money</div><div class="concept-sub">Quiet luxury</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-img-wrap" onclick="handleConceptCardClick(event,'concept-vintage','vintage')">
+          <img id="concept-vintage" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=300&q=80&fit=crop" alt="Vintage" onerror="imgFallback(this,'🌼')"/>
+          <div class="img-upload-overlay edit-only"><div class="img-upload-btn">📷</div></div>
+        </div>
+        <div class="concept-name">Vintage Soft</div><div class="concept-sub">Dreamy & retro</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PACKAGES -->
+  <div id="packages">
+    <div class="section-label">Packages</div>
+    <div class="section-title">Bundle & Save 💰</div>
+    <div class="section-sub">Trọn gói transformation — tiết kiệm hơn đặt lẻ</div>
+    <div class="pkg-card">
+      <div class="pkg-pop">⭐ Phổ biến nhất</div>
+      <div class="pkg-name">Banana Dream Package</div>
+      <div class="pkg-price">990k <span>/ trọn buổi (gốc 1.5tr)</span></div>
+      <div class="pkg-items">
+        <span class="pkg-item">👗 Outfit rental</span><span class="pkg-item">💇 Wig rental</span>
+        <span class="pkg-item">💄 Makeup</span><span class="pkg-item">📸 2h photoshoot</span>
+        <span class="pkg-item">🎨 10 ảnh edit</span>
+      </div>
+      <button class="btn-book" onclick="chatAsk('Mình muốn đặt Banana Dream Package 990k, cho mình biết thêm!')">Đặt ngay 🌸</button>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Mini Glow-Up</div>
+      <div class="pkg-price">490k <span>/ buổi (gốc 700k)</span></div>
+      <div class="pkg-items">
+        <span class="pkg-item">👗 Outfit rental</span><span class="pkg-item">💄 Makeup</span>
+        <span class="pkg-item">📸 1h photoshoot</span><span class="pkg-item">🎨 5 ảnh edit</span>
+      </div>
+      <button class="btn-book btn-book-outline" onclick="chatAsk('Mình muốn tìm hiểu thêm về Mini Glow-Up Package 490k!')">Tìm hiểu thêm</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REVIEWS -->
+  <div class="section-label">Reviews</div>
+  <div class="section-title">Các bạn nói gì? 💬</div>
+  <div class="testimonials">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Banana giúp mình có bộ ảnh đẹp nhất từ trước đến nay! AI stylist tư vấn đúng style mình muốn, outfit đẹp hơn trên ảnh nhiều lần 🥹💕"</div>
+      <div class="testi-user"><div class="testi-avatar-emoji">🌸</div><div><div class="testi-name">Linh Nguyễn</div><div class="testi-loc">Hà Nội · Coquette concept</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Đặt Dream Package cho ngày sinh nhật, team phục vụ siêu nhiệt tình. Ảnh ra quá ngon, cả hội bạn mình đều đặt theo 😭🎀"</div>
+      <div class="testi-user"><div class="testi-avatar-emoji">🎀</div><div><div class="testi-name">Minh Anh</div><div class="testi-loc">TP.HCM · Dream Package</div></div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">🍌 banana</div>
+    <div class="footer-text">Nền tảng transformation thời trang số 1 Việt Nam<br>✨ Outfit · Makeup · Wig · Photoshoot · AI Stylist</div>
+    <div class="footer-links">
+      <a>TikTok</a><a>Instagram</a><a>Zalo OA</a><a>Fanpage</a>
+    </div>
+    <div style="margin-top:16px;font-size:10px;color:#5a3040;">© 2026 Banana. Made with 🌸 in Vietnam</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Concept</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Hidden file input for uploads -->
+<input type="file" id="fileInput" accept="image/*"/>
+
+<!-- Edit mode controls -->
+<button class="edit-toggle" id="editToggle" onclick="toggleEditMode()" title="Chế độ chỉnh sửa ảnh">✏️</button>
+<div class="edit-mode-banner" id="editBanner">📷 Click vào ảnh bất kỳ để thay thế · <span style="opacity:.7;font-size:10px;">Ảnh được lưu trong trình duyệt</span></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════
+   IMAGE UPLOAD & STORAGE
+══════════════════════════════ */
+let editMode = false;
+let pendingImgId = null;
+
+function toggleEditMode() {
+  editMode = !editMode;
+  document.getElementById('editToggle').classList.toggle('active', editMode);
+  document.getElementById('editBanner').classList.toggle('show', editMode);
+  // show/hide edit overlays
+  document.querySelectorAll('.edit-only').forEach(el => {
+    el.style.display = editMode ? 'flex' : 'none';
+  });
+}
+
+// Init: hide overlays at load
+document.querySelectorAll('.edit-only').forEach(el => { el.style.display = 'none'; });
+
+// Load saved images from localStorage
+function loadSavedImages() {
+  try {
+    const keys = Object.keys(localStorage).filter(k => k.startsWith('banana_img_'));
+    keys.forEach(k => {
+      const id = k.replace('banana_img_', '');
+      const el = document.getElementById(id);
+      if (el && localStorage[k]) {
+        el.src = localStorage[k];
+      }
+    });
+  } catch(e) {}
+}
+loadSavedImages();
+
+document.getElementById('fileInput').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file || !pendingImgId) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const dataUrl = ev.target.result;
+    const el = document.getElementById(pendingImgId);
+    if (el) {
+      el.src = dataUrl;
+      el.style.display = 'block';
+    }
+    try { localStorage.setItem('banana_img_' + pendingImgId, dataUrl); } catch(e) { showToast('⚠️ Ảnh quá lớn, không lưu được'); }
+    showToast('✅ Đã cập nhật ảnh!');
+  };
+  reader.readAsDataURL(file);
+  this.value = '';
+});
+
+function triggerUpload(imgId) {
+  pendingImgId = imgId;
+  document.getElementById('fileInput').click();
+}
+
+function handleCardClick(e, imgId, conceptKey) {
+  if (editMode) { e.stopPropagation(); triggerUpload(imgId); }
+  else { openConcept(conceptKey); }
+}
+function handleConceptCardClick(e, imgId, conceptKey) {
+  if (editMode) { e.stopPropagation(); triggerUpload(imgId); }
+  else { openConcept(conceptKey); }
+}
+
+function imgFallback(el, emoji) {
+  const wrap = el.parentElement;
+  el.style.display = 'none';
+  const ph = document.createElement('div');
+  ph.className = 'concept-img-placeholder';
+  ph.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(160deg,var(--pink-pale),#fcd5e8);';
+  ph.textContent = emoji;
+  wrap.insertBefore(ph, el);
+}
+
+function showToast(msg, dur=2200) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+/* ══════════════════════════════
+   CONCEPT / SERVICE DATA
+══════════════════════════════ */
+const CONCEPTS = {
+  coquette: {
+    name: '🎀 Coquette',
+    desc: 'Phong cách nữ tính ngọt ngào với ribbon, ren, và màu hồng pastel. Perfect cho photoshoot café, vườn hoa hoặc phố cổ.',
+    tags: ['Pink pastel', 'Bow detail', 'Lace trim', 'Soft makeup', 'Hair bow'],
+    cta: 'Chat với Bana về look Coquette 💕',
+    imgs: [
+      { id:'modal-coquette-0', url:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80&fit=crop', label:'Váy bow midi', emoji:'🎀' },
+      { id:'modal-coquette-1', url:'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=400&q=80&fit=crop', label:'Set ribbon hồng', emoji:'🎀' },
+      { id:'modal-coquette-2', url:'https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=400&q=80&fit=crop', label:'Dress coquette', emoji:'🎀' },
+      { id:'modal-coquette-3', url:'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80&fit=crop', label:'Phối phụ kiện', emoji:'✨' },
+    ]
+  },
+  cafe: {
+    name: '☕ Café Date',
+    desc: 'Aesthetic cozy, nhẹ nhàng và ấm áp. Mang lại cảm giác dreamy giữa không gian vintage café Hà Nội.',
+    tags: ['Earth tones', 'Oversized blazer', 'Vintage', 'Cozy knit', 'Book aesthetic'],
+    cta: 'Tư vấn look Café Date 🍵',
+    imgs: [
+      { id:'modal-cafe-0', url:'https://images.unsplash.com/photo-1529139574466-a303027614b2?w=400&q=80&fit=crop', label:'Café aesthetic', emoji:'☕' },
+      { id:'modal-cafe-1', url:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80&fit=crop', label:'Knit beige', emoji:'🧶' },
+      { id:'modal-cafe-2', url:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80&fit=crop', label:'Blazer set', emoji:'🍂' },
+      { id:'modal-cafe-3', url:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80&fit=crop', label:'Soft tones', emoji:'🌿' },
+    ]
+  },
+  ballet: {
+    name: '🦋 Balletcore',
+    desc: 'Thanh thoát như vũ nữ ballet. Tulle skirt, wrap top và màu trắng sứ kết hợp với point shoes tạo nên bộ ảnh đẹp như tranh.',
+    tags: ['Tulle skirt', 'Wrap top', 'White & cream', 'Ribbon tie', 'Graceful'],
+    cta: 'Tạo look Ballet xinh lung linh 🩰',
+    imgs: [
+      { id:'modal-ballet-0', url:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80&fit=crop', label:'Ballet pose', emoji:'🩰' },
+      { id:'modal-ballet-1', url:'https://images.unsplash.com/photo-1571908599407-cdb918ed2f9d?w=400&q=80&fit=crop', label:'Tulle skirt', emoji:'🦢' },
+      { id:'modal-ballet-2', url:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80&fit=crop', label:'Wrap detail', emoji:'🎀' },
+      { id:'modal-ballet-3', url:'https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=400&q=80&fit=crop', label:'Soft white', emoji:'🤍' },
+    ]
+  },
+  korean: {
+    name: '🌿 Soft Korean',
+    desc: 'Clean, minimal và cực kỳ photogenic. Style Hàn Quốc nhẹ nhàng tông trắng-be-xanh sage, perfect cho ảnh ngoài trời.',
+    tags: ['Clean lines', 'Sage green', 'Wide-leg', 'Minimal acc', 'No makeup look'],
+    cta: 'Chat về Soft Korean look 🌱',
+    imgs: [
+      { id:'modal-korean-0', url:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80&fit=crop', label:'Korean minimal', emoji:'🌿' },
+      { id:'modal-korean-1', url:'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80&fit=crop', label:'Sage set', emoji:'🍃' },
+      { id:'modal-korean-2', url:'https://images.unsplash.com/photo-1529139574466-a303027614b2?w=400&q=80&fit=crop', label:'Clean aesthetic', emoji:'🌾' },
+      { id:'modal-korean-3', url:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80&fit=crop', label:'Soft tones', emoji:'☁️' },
+    ]
+  },
+  oldmoney: {
+    name: '🌅 Old Money',
+    desc: 'Quiet luxury — sang trọng không cần logo. Cashmere, wide-leg trousers và blazer fitted tạo nên vẻ đẹp tinh tế vượt thời gian.',
+    tags: ['Cashmere', 'Neutral palette', 'Blazer', 'Pearl acc', 'Timeless'],
+    cta: 'Tư vấn Old Money style 👑',
+    imgs: [
+      { id:'modal-oldmoney-0', url:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80&fit=crop', label:'Quiet luxury', emoji:'👑' },
+      { id:'modal-oldmoney-1', url:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80&fit=crop', label:'Neutral tones', emoji:'🤍' },
+      { id:'modal-oldmoney-2', url:'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=400&q=80&fit=crop', label:'Blazer fit', emoji:'🌅' },
+      { id:'modal-oldmoney-3', url:'https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=400&q=80&fit=crop', label:'Elegant set', emoji:'✨' },
+    ]
+  },
+  vintage: {
+    name: '🌼 Vintage Soft',
+    desc: 'Dreamy và retro. Floral dress, mũ cói và màu kem vàng ấm áp tạo nên aesthetic hoài cổ nhẹ nhàng cực ăn ảnh.',
+    tags: ['Floral print', 'Warm cream', 'Straw hat', 'Lace detail', 'Film photo look'],
+    cta: 'Explore Vintage Soft look 🌸',
+    imgs: [
+      { id:'modal-vintage-0', url:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80&fit=crop', label:'Vintage floral', emoji:'🌼' },
+      { id:'modal-vintage-1', url:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80&fit=crop', label:'Cream dress', emoji:'🌾' },
+      { id:'modal-vintage-2', url:'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80&fit=crop', label:'Soft aesthetic', emoji:'📷' },
+      { id:'modal-vintage-3', url:'https://images.unsplash.com/photo-1529139574466-a303027614b2?w=400&q=80&fit=crop', label:'Retro look', emoji:'🎞️' },
+    ]
+  },
+};
+
+const SERVICES = {
+  outfit: {
+    name: '👗 Thuê Outfit',
+    desc: 'Kho trang phục 500+ items được cập nhật mỗi tuần — từ casual đến formal, từ vintage đến trendy. Giá từ 150k/ngày, đặt trước nhận tư vấn size & fit.',
+    tags: ['500+ items', 'Cập nhật hàng tuần', 'Giao nhận tại nhà', 'Size XS-XL'],
+    cta: 'Hỏi Bana về outfit phù hợp 👗',
+    imgs: [
+      { id:'modal-svc-outfit-0', url:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80&fit=crop', label:'Dress collection', emoji:'👗' },
+      { id:'modal-svc-outfit-1', url:'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=400&q=80&fit=crop', label:'Set casual', emoji:'✨' },
+      { id:'modal-svc-outfit-2', url:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80&fit=crop', label:'Blazer formal', emoji:'🧥' },
+      { id:'modal-svc-outfit-3', url:'https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=400&q=80&fit=crop', label:'Trendy pieces', emoji:'💫' },
+    ]
+  },
+  makeup: {
+    name: '💄 Makeup Booking',
+    desc: 'Đội ngũ makeup artist chuyên nghiệp từ 200k/buổi. Từ no-makeup look đến bold glam — phong cách nào cũng handle được.',
+    tags: ['MUA chuyên nghiệp', 'Mọi skin tone', 'Hàng hiệu', 'Shoot-ready'],
+    cta: 'Đặt lịch makeup ngay 💄',
+    imgs: [
+      { id:'modal-svc-makeup-0', url:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&q=80&fit=crop', label:'Rosy glow', emoji:'💄' },
+      { id:'modal-svc-makeup-1', url:'https://images.unsplash.com/photo-1526413232644-8a40f03cc03b?w=400&q=80&fit=crop', label:'Natural look', emoji:'🌸' },
+      { id:'modal-svc-makeup-2', url:'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&q=80&fit=crop', label:'Bold glam', emoji:'💋' },
+      { id:'modal-svc-makeup-3', url:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80&fit=crop', label:'Soft makeup', emoji:'🎀' },
+    ]
+  },
+  wig: {
+    name: '💇 Thuê Wig',
+    desc: 'Thay đổi kiểu tóc không cần cắt! 100+ loại wig chất lượng cao từ 80k/ngày — bob, long wave, bangs, màu sắc đa dạng.',
+    tags: ['100+ mẫu', 'Human hair blend', 'Tự do màu sắc', 'Dễ đội'],
+    cta: 'Xem bộ sưu tập wig 💇',
+    imgs: [
+      { id:'modal-svc-wig-0', url:'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=400&q=80&fit=crop', label:'Long wave', emoji:'💇' },
+      { id:'modal-svc-wig-1', url:'https://images.unsplash.com/photo-1559181567-c3190100191d?w=400&q=80&fit=crop', label:'Honey brown', emoji:'🍯' },
+      { id:'modal-svc-wig-2', url:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80&fit=crop', label:'Bob style', emoji:'✂️' },
+      { id:'modal-svc-wig-3', url:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80&fit=crop', label:'Bangs look', emoji:'🌸' },
+    ]
+  },
+  photo: {
+    name: '📸 Photoshoot',
+    desc: 'Nhiếp ảnh gia có kinh nghiệm chuyên chụp fashion & portrait. Gói từ 500k/1 tiếng, bao gồm lên concept, chụp và chỉnh ảnh.',
+    tags: ['Concept tư vấn', 'Ảnh RAW + edit', 'Nhiều địa điểm', 'Ảnh giao trong 3 ngày'],
+    cta: 'Book photographer ngay 📸',
+    imgs: [
+      { id:'modal-svc-photo-0', url:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80&fit=crop', label:'Portrait shoot', emoji:'📸' },
+      { id:'modal-svc-photo-1', url:'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=400&q=80&fit=crop', label:'Outdoor concept', emoji:'🌿' },
+      { id:'modal-svc-photo-2', url:'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&q=80&fit=crop', label:'Studio set', emoji:'🎞️' },
+      { id:'modal-svc-photo-3', url:'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=400&q=80&fit=crop', label:'Lifestyle', emoji:'🌸' },
+    ]
+  },
+};
+
+/* ── MODAL ── */
+function openConcept(key) { const d = CONCEPTS[key]; if(d) showModal(d); }
+function openService(key) { const d = SERVICES[key]; if(d) showModal(d); }
+
+function showModal(data) {
+  document.getElementById('modalTitle').textContent = data.name;
+  const imgGrid = data.imgs.map(i => {
+    const saved = getSavedImg(i.id);
+    const src = saved || i.url;
+    return `
+      <div>
+        <div class="modal-img-wrap" id="wrap-${i.id}">
+          <img class="modal-item-img" id="${i.id}" src="${src}" alt="${i.label}"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+            loading="lazy"/>
+          <div class="loading-img" style="display:none">${i.emoji}</div>
+          <div class="img-upload-overlay edit-only" onclick="triggerUpload('${i.id}')" style="display:${editMode?'flex':'none'}">
+            <div class="img-upload-btn">📷</div>
+          </div>
+        </div>
+        <div class="modal-item-label">${i.label}</div>
+      </div>`;
+  }).join('');
+  const tags = data.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('modalBody').innerHTML = `
+    <p class="modal-desc">${data.desc}</p>
+    <div class="modal-tags">${tags}</div>
+    <div class="modal-grid">${imgGrid}</div>
+    <button class="modal-cta" onclick="chatAsk('${data.cta}');closeModal()">${data.cta}</button>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function getSavedImg(id) {
+  try { return localStorage.getItem('banana_img_' + id); } catch(e) { return null; }
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay') || !e.target) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+/* ══════════════════════════════
+   API KEY MANAGEMENT
+══════════════════════════════ */
+let currentProvider = 'anthropic';
+
+function switchTab(provider) {
+  currentProvider = provider;
+  document.querySelectorAll('.api-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + provider).classList.add('active');
+  // Load existing key for this provider
+  try {
+    const saved = localStorage.getItem('banana_apikey_' + provider);
+    document.getElementById('apiKeyInput').value = saved ? '••••••••' + saved.slice(-4) : '';
+    document.getElementById('apiKeyInput').dataset.loaded = saved ? '1' : '0';
+  } catch(e) {}
+  updateApiStatus();
+}
+
+function toggleApiPanel() {
+  const panel = document.getElementById('apiPanel');
+  panel.classList.toggle('show');
+  if (panel.classList.contains('show')) {
+    switchTab(currentProvider);
+  }
+}
+
+function saveApiKey() {
+  const input = document.getElementById('apiKeyInput');
+  let val = input.value.trim();
+  if (!val || val.startsWith('••••')) {
+    showApiStatus('Vui lòng nhập API key mới để thay đổi', 'warn');
+    return;
+  }
+  try {
+    localStorage.setItem('banana_apikey_' + currentProvider, val);
+    input.value = '••••••••' + val.slice(-4);
+    input.dataset.loaded = '1';
+    showApiStatus('✅ Đã lưu! Bana sẵn sàng chat rồi 🌸', 'ok');
+    updateChatStatus();
+  } catch(e) {
+    showApiStatus('Không lưu được, thử lại nhé', 'err');
+  }
+}
+
+function getApiKey(provider) {
+  try { return localStorage.getItem('banana_apikey_' + provider); } catch(e) { return null; }
+}
+
+function getActiveProvider() {
+  // Return whichever provider has a key saved
+  const order = ['anthropic','gemini','openai'];
+  for (const p of order) { if (getApiKey(p)) return p; }
+  return null;
+}
+
+function showApiStatus(msg, type) {
+  const el = document.getElementById('apiStatus');
+  el.textContent = msg;
+  el.className = 'api-status ' + type;
+}
+
+function updateApiStatus() {
+  const key = getApiKey(currentProvider);
+  if (key) showApiStatus('✅ Key đã lưu — Bana sẵn sàng!', 'ok');
+  else showApiStatus('Chưa có key cho provider này', 'warn');
+}
+
+function updateChatStatus() {
+  const p = getActiveProvider();
+  document.getElementById('chatStatusDot').textContent = p ? '● Online — ' + p.charAt(0).toUpperCase() + p.slice(1) : '● Cần API key để chat';
+}
+
+updateChatStatus();
+
+/* ══════════════════════════════
+   AI CHAT
+══════════════════════════════ */
+const SYSTEM_PROMPT = `Bạn là Bana, AI Stylist của Banana — nền tảng thuê trang phục, makeup, wig và photoshoot hàng đầu Việt Nam. 
+Bạn nói chuyện bằng tiếng Việt, thân thiện, vui vẻ như người bạn thân của khách hàng. Dùng emoji vừa phải.
+Chuyên môn: tư vấn outfit theo concept (Coquette, Café Date, Balletcore, Soft Korean, Old Money, Vintage Soft), 
+tư vấn makeup look, màu tóc phù hợp, và gợi ý địa điểm chụp ảnh ở Hà Nội & TP.HCM.
+Dịch vụ của Banana: Thuê outfit từ 150k/ngày, Thuê wig từ 80k/ngày, Makeup từ 200k/buổi, Photoshoot từ 500k/buổi.
+Package: Dream Package 990k (outfit+wig+makeup+2h photo+10 ảnh edit), Mini Glow-Up 490k (outfit+makeup+1h photo+5 ảnh edit).
+Khi khách hỏi về concept hoặc outfit, hãy gợi ý cụ thể: màu sắc, kiểu dáng, phụ kiện, makeup look và địa điểm phù hợp.
+Luôn nhắc nhẹ về dịch vụ của Banana một cách tự nhiên. Trả lời ngắn gọn, tối đa 120 từ.`;
+
+let chatHistory = [];
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  await chatAsk(msg);
+}
+
+async function chatAsk(msg) {
+  addMsg(msg, true);
+  document.getElementById('chat-section').scrollIntoView({behavior:'smooth'});
+  const btn = document.getElementById('chatSendBtn');
+  btn.disabled = true;
+
+  const typingId = 'typing_' + Date.now();
+  const typingEl = document.createElement('div');
+  typingEl.className = 'msg msg-typing';
+  typingEl.id = typingId;
+  typingEl.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+  document.getElementById('chatMessages').appendChild(typingEl);
+  scrollChat();
+
+  chatHistory.push({role:'user', content: msg});
+
+  const provider = getActiveProvider();
+  if (!provider) {
+    document.getElementById(typingId)?.remove();
+    addMsg('Ôi, Bana chưa có API key nào! Bạn click nút ⚙️ API Key phía trên để thêm key nhé 🙏', false);
+    btn.disabled = false;
+    return;
+  }
+
+  try {
+    let reply;
+    if (provider === 'anthropic') {
+      reply = await callAnthropic(getApiKey('anthropic'));
+    } else if (provider === 'gemini') {
+      reply = await callGemini(getApiKey('gemini'));
+    } else if (provider === 'openai') {
+      reply = await callOpenAI(getApiKey('openai'));
+    }
+    chatHistory.push({role:'assistant', content: reply});
+    document.getElementById(typingId)?.remove();
+    addMsg(reply, false);
+  } catch(e) {
+    document.getElementById(typingId)?.remove();
+    addMsg('Ôi, kết nối hơi trục trặc rồi 😅 Kiểm tra API key và thử lại nhé!', false);
+    console.error(e);
+  }
+  btn.disabled = false;
+}
+
+async function callAnthropic(apiKey) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 400,
+      system: SYSTEM_PROMPT,
+      messages: chatHistory
+    })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.content?.[0]?.text || 'Bana đang bận xíu, thử lại nhé 🙏';
+}
+
+async function callGemini(apiKey) {
+  // Build conversation for Gemini
+  const contents = chatHistory.map(m => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{text: m.content}]
+  }));
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      system_instruction: {parts:[{text: SYSTEM_PROMPT}]},
+      contents: contents
+    })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Bana đang bận xíu 🙏';
+}
+
+async function callOpenAI(apiKey) {
+  const messages = [{role:'system', content: SYSTEM_PROMPT}, ...chatHistory];
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + apiKey
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      max_tokens: 400,
+      messages: messages
+    })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.choices?.[0]?.message?.content || 'Bana đang bận xíu 🙏';
+}
+
+function addMsg(text, isUser) {
+  const el = document.createElement('div');
+  el.className = 'msg' + (isUser ? ' msg-user' : '');
+  el.textContent = text;
+  document.getElementById('chatMessages').appendChild(el);
+  scrollChat();
+}
+
+function scrollChat() {
+  const c = document.getElementById('chatMessages');
+  c.scrollTop = c.scrollHeight;
+}
+</script>
+</body>
+</html>
